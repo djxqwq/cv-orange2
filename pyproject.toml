@@ -1,0 +1,44 @@
+[tool.poetry]
+name = "cv-orange"
+version = "0.1.0"
+description = "CV 检测服务 — 脐橙树冠（YOLO OBB + SAM）与沙皮（seg + OBB）"
+authors = ["your-name"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+fastapi = ">=0.115.0"
+uvicorn = { extras = ["standard"], version = ">=0.32.0" }
+pydantic = ">=2.9.0"
+pydantic-settings = ">=2.6.0"
+python-dotenv = ">=1.0.1"
+requests = ">=2.32.0"
+python-multipart = ">=0.0.9"
+aiofiles = ">=24.1.0"
+opencv-python-headless = ">=4.10.0"
+numpy = ">=1.26.0,<2.0"
+torch = { version = "2.5.1+cu121", source = "pytorch-cu121" }
+torchvision = { version = "0.20.1+cu121", source = "pytorch-cu121" }
+ultralytics = ">=8.2.0"
+segment-anything = ">=1.0"
+py-eureka-client = "0.11.9"
+netifaces = "0.11.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0.0"
+httpx = ">=0.27.0"
+
+[[tool.poetry.source]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+priority = "primary"
+
+[[tool.poetry.source]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+priority = "explicit"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
